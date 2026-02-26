@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chai Dhaba Counter</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-200 flex items-center justify-center min-h-screen">
+
+    <div class="bg-white p-10 rounded-3xl shadow-xl text-center shadow-slate-300">
+        <h1 class="text-2xl font-bold text-slate-800 mb-2">Chai Dhaba ☕</h1>
+        <p class="text-slate-500 text-sm mb-6">Digital Counter System</p>
+        
+        <div id="counter" class="text-8xl font-black text-slate-900 mb-8">0</div>
+
+        <div class="flex gap-4">
+            <button onclick="addChai()" class="bg-green-500 hover:bg-green-600 text-white px-8 py-3 rounded-xl font-bold transition-all active:scale-95">
+                Add Chai
+            </button>
+            <button onclick="removeChai()" class="bg-red-500 hover:bg-red-600 text-white px-8 py-3 rounded-xl font-bold transition-all active:scale-95">
+                Remove
+            </button>
+        </div>
+    </div>
+
+    <script>
+        let count = 0;
+
+        function addChai() {
+            count++;
+            updateDisplay();
+        }
+
+        function removeChai() {
+            if (count > 0) {
+                count--;
+            }
+            updateDisplay();
+        }
+
+        function updateDisplay() {
+            document.getElementById('counter').innerHTML = count;
+        }
+    </script>
+</body>
+</html>
